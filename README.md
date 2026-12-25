@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-tv-guide/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-tv-guide/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-tv-guide"><img src="https://jitpack.io/v/halilozel1903/compose-tv-guide.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
   <img src="https://img.shields.io/badge/Compose%20for%20TV-tv--material%201.1-4285F4?logo=jetpackcompose&logoColor=white" alt="Compose for TV">
   <img src="https://img.shields.io/badge/minSdk-26-3DDC84?logo=android&logoColor=white" alt="minSdk 26">
   <img src="https://img.shields.io/badge/platform-Android%20TV-3DDC84?logo=androidtv&logoColor=white" alt="Android TV">
@@ -75,9 +75,9 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-tv-guide:compose-tv-guide:1.0.0")
+    implementation("com.github.halilozel1903.compose-tv-guide:compose-tv-guide:1.1.0")
     // Pure Kotlin layout math only (for JVM modules or tests):
-    // implementation("com.github.halilozel1903.compose-tv-guide:compose-tv-guide-core:1.0.0")
+    // implementation("com.github.halilozel1903.compose-tv-guide:compose-tv-guide-core:1.1.0")
 }
 ```
 
@@ -259,9 +259,20 @@ adb shell am start -n io.github.halilozel1903.tvguide.sample/.MainActivity --es 
 | `tvguide` | Compose for TV: `TvGuide`, `TvGuideState`, `GuideDaySwitcher`, default cell contents. Published as `compose-tv-guide` |
 | `sample` | An Android TV guide over a bundled demo dataset, with screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 26 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Compose for TV (`androidx.tv:tv-material` 1.1.0) · java.time · GitHub Actions with an Android TV emulator
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Compose for TV (`androidx.tv:tv-material` 1.1.0) · java.time · GitHub Actions with an Android TV emulator
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
